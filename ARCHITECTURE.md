@@ -37,6 +37,9 @@ flowchart LR
 - **[`src/config/showcase.ts`](src/config/showcase.ts)** — the three field photos of the showcase
   section (a fungal disease, a bacterial disease, a pest), each with its photographer's name. Their
   captions and alt texts are in the dictionary.
+- **[`src/config/speakers.ts`](src/config/speakers.ts)** — the speakers' portraits from
+  `src/assets/speakers/`, keyed by the name the dictionary gives them, since a name is the same in
+  every locale. A speaker without a portrait shows their initials.
 - **[`src/config/partners.ts`](src/config/partners.ts)** — the partners shown in the footer, in
   order, each with its name (the logo's alt text) and its logo from `src/assets/partners/`.
 - **[`src/layouts/Base.astro`](src/layouts/Base.astro)** — the HTML document shell: `lang`,
@@ -46,8 +49,8 @@ flowchart LR
 - **[`src/components/`](src/components/)** — the building blocks of the page, one `.astro` file
   each, with their styles scoped to them. Each takes its slice of the locale's dictionary as a
   prop and holds no text of its own. The page is, in order: `Hero` (with the `EventCard`, which
-  holds the schedule, `AddToCalendar` and `Replay`), `Speakers`, `Showcase`, `Contribute` and
-  `Faq`, followed by `SiteFooter`, which opens with the `Partners` logo strip. The App Store and
+  holds the schedule, `AddToCalendar` and `Replay`), `Programme`, `Speakers`, `Showcase`,
+  `Contribute` and `Faq`, followed by `SiteFooter`, which opens with the `Partners` logo strip. The App Store and
   Google Play links use the stores' official French badges, kept as SVG files in
   `src/assets/stores/`.
 - **[`src/scripts/`](src/scripts/)** — the only code that runs in the browser, bundled by Astro
@@ -169,6 +172,12 @@ replay does need one, since the recording's id only exists in the config.
 - **No registration button without a form.** While `registrationUrl` is absent the card says
   registration opens soon, rather than showing a button that leads nowhere, and the FAQ's "how
   do I register" answer says the same; once it is set, both point at the button.
+- **The join link is never on the page.** The site is static, so anything it shows is public and
+  indexable from the moment it is deployed. The video-conference link goes to registered people by
+  e-mail only, and every text that mentions it — the event card, the FAQ, the calendar entry and
+  the "live" message — says so, which is also what makes registering worth doing.
+- **An empty programme is announced, not hidden.** While the dictionary lists no programme items,
+  the section says the programme is coming, so the page answers the question before it is ready.
 - **The replay takes the full width of the hero.** In the `replay` phase the hero's two columns
   collapse into one (CSS `:has()` on the card's `data-phase`), so the video is not squeezed into
   the side column next to the heading.

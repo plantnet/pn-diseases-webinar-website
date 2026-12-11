@@ -1,0 +1,85 @@
+---
+import type { Dictionary } from "../i18n/dictionary";
+
+interface Props {
+	t: Dictionary["programme"];
+}
+
+const { t } = Astro.props;
+---
+
+<section class="section" aria-labelledby="programme-heading">
+	<div class="container">
+		<h2 id="programme-heading">{t.heading}</h2>
+		{t.items.length === 0 ? (
+			<p class="upcoming">{t.upcoming}</p>
+		) : (
+			<ol class="items">
+				{t.items.map((item) => (
+					<li class="item">
+						<span class="time">{item.time}</span>
+						<div>
+							<p class="title">{item.title}</p>
+							{item.speaker && <p class="speaker">{item.speaker}</p>}
+						</div>
+					</li>
+				))}
+			</ol>
+		)}
+	</div>
+</section>
+
+<style>
+.upcoming {
+	display: inline-block;
+	margin: 0;
+	padding: var(--space-2) var(--space-4);
+	border-radius: var(--radius);
+	background: var(--brand-component);
+	color: var(--brand-text);
+	font-weight: 700;
+}
+
+.items {
+	max-width: 48rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.item {
+	display: grid;
+	gap: var(--space-1);
+	padding-block: var(--space-4);
+	border-top: 1px solid var(--line);
+}
+
+.item:last-child {
+	border-bottom: 1px solid var(--line);
+}
+
+p {
+	margin: 0;
+}
+
+.time {
+	color: var(--brand-text-subtle);
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.title {
+	font-weight: 700;
+}
+
+.speaker {
+	color: var(--text-subtle);
+}
+
+@media (min-width: 30rem) {
+	.item {
+		grid-template-columns: 6rem 1fr;
+		gap: var(--space-4);
+	}
+}
+</style>

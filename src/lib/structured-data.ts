@@ -8,6 +8,7 @@ export interface EventPageData {
 	pageUrl: string;
 	imageUrl: string;
 	language: string;
+	audience: string;
 	speakers: readonly Speaker[];
 	organiser: { name: string; url: string };
 }
@@ -27,11 +28,13 @@ export function eventJsonLd(data: EventPageData): Record<string, unknown> {
 		location: { "@type": "VirtualLocation", url: data.pageUrl },
 		image: [data.imageUrl],
 		inLanguage: data.language,
+		audience: { "@type": "Audience", audienceType: data.audience },
 		url: data.pageUrl,
 		organizer: { "@type": "Organization", ...data.organiser },
 		performer: data.speakers.map((speaker) => ({
 			"@type": "Person",
 			name: speaker.name,
+			...(speaker.url && { url: speaker.url }),
 			jobTitle: speaker.role,
 			affiliation: { "@type": "Organization", name: speaker.organisation },
 		})),

@@ -81,7 +81,13 @@ The page shows the registration button once `registrationUrl` is set, and switch
 "live" and "ended" at the configured times. Adding `replay` switches it to the recording after
 the next deploy.
 
-The page texts, speakers and figures are in [`src/i18n/fr.ts`](src/i18n/fr.ts); the outbound
+The page texts, programme, speakers and figures are in [`src/i18n/fr.ts`](src/i18n/fr.ts); the
+programme section says the programme is coming until `programme.items` lists at least one item,
+each with a `time` as shown (e.g. `14 h 15`), a `title` and an optional `speaker`. A speaker's
+optional `url` (`https://`) turns their name into a link to their professional page. Speaker
+portraits are square images in [`src/assets/speakers/`](src/assets/speakers/), listed by speaker
+name in [`src/config/speakers.ts`](src/config/speakers.ts); a speaker without one shows their
+initials. The outbound
 links (contact address, app stores, web app pages, project page) are in [`src/config/links.ts`](src/config/links.ts).
 The partner logos are PNG or SVG files in [`src/assets/partners/`](src/assets/partners/), listed
 in [`src/config/partners.ts`](src/config/partners.ts); the showcase photos are in

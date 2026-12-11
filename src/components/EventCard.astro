@@ -35,13 +35,16 @@ const schedule = scheduleFor(event, t);
 	<p class="local-time" data-local-time hidden></p>
 
 	<div class="status" data-when="upcoming">
-		{event.registrationUrl ? (
-			<a class="button register" href={event.registrationUrl}>
-				{t.registerLabel}
-			</a>
-		) : (
-			<p class="notice">{t.registrationSoon}</p>
-		)}
+		<div class="registration">
+			{event.registrationUrl ? (
+				<a class="button register" href={event.registrationUrl}>
+					{t.registerLabel}
+				</a>
+			) : (
+				<p class="notice">{t.registrationSoon}</p>
+			)}
+			<p class="registration-required">{t.registrationRequired}</p>
+		</div>
 		<AddToCalendar links={calendarLinks} t={t} />
 	</div>
 	<div class="status" data-when="live">
@@ -139,6 +142,19 @@ p {
 
 .register {
 	width: 100%;
+}
+
+.registration {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	align-self: stretch;
+	gap: var(--space-2);
+}
+
+.registration-required {
+	color: var(--text-subtle);
+	font-size: var(--fs-1);
 }
 
 @media (min-width: 30rem) {

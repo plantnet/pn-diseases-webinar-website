@@ -2,6 +2,7 @@
 import Contribute from "../components/Contribute.astro";
 import Faq from "../components/Faq.astro";
 import Hero from "../components/Hero.astro";
+import Programme from "../components/Programme.astro";
 import Showcase from "../components/Showcase.astro";
 import Speakers from "../components/Speakers.astro";
 import { event } from "../config/event";
@@ -36,6 +37,7 @@ const meta = {
 			pageUrl,
 			imageUrl,
 			language: locale,
+			audience: t.hero.audience,
 			speakers: t.speakers.people,
 			organiser: { name: t.meta.siteName, url: links.plantnet },
 		}),
@@ -51,6 +53,7 @@ const calendarLinks = {
 
 <Base locale={locale} t={t} meta={meta}>
 	<Hero event={event} phase={eventPhase(event, new Date())} calendarLinks={calendarLinks} t={t} />
+	<Programme t={t.programme} />
 	<Speakers t={t.speakers} />
 	<Showcase t={t.showcase} diseasesUrl={links.diseasesAndPests} />
 	<Contribute t={t.contribute} appLinks={links} />

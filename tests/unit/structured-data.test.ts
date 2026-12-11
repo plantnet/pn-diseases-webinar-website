@@ -16,13 +16,22 @@ function data(input: EventInput): EventPageData {
 		pageUrl: "https://example.org/webinar/",
 		imageUrl: "https://example.org/webinar/share-image.jpg",
 		language: "fr",
-		speakers: [{ name: "Ada Lovelace", organisation: "Inria", role: "Chercheuse" }],
+		audience: "Personnes qui reconnaissent les maladies et ravageurs",
+		speakers: [
+			{ name: "Ada Lovelace", organisation: "Inria", role: "Chercheuse" },
+			{
+				name: "Grace Hopper",
+				organisation: "INRAE",
+				role: "Chargée de recherche",
+				url: "https://example.org/grace",
+			},
+		],
 		organiser: { name: "Pl@ntNet", url: "https://plantnet.org/" },
 	};
 }
 
 describe("eventJsonLd", () => {
-	it("describes an online event with UTC times, the page as location and the speakers", () => {
+	it("describes an online event with UTC times, the page as location, its audience and the speakers", () => {
 		const json = eventJsonLd(data(base));
 		expect(json).toMatchObject({
 			"@type": "Event",
@@ -30,8 +39,16 @@ describe("eventJsonLd", () => {
 			endDate: "2027-02-02T15:00:00.000Z",
 			eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
 			location: { "@type": "VirtualLocation", url: "https://example.org/webinar/" },
-			performer: [{ name: "Ada Lovelace", affiliation: { name: "Inria" } }],
+			audience: {
+				"@type": "Audience",
+				audienceType: "Personnes qui reconnaissent les maladies et ravageurs",
+			},
+			performer: [
+				{ name: "Ada Lovelace", affiliation: { name: "Inria" } },
+				{ name: "Grace Hopper", url: "https://example.org/grace" },
+			],
 		});
+		expect((json.performer as object[])[0]).not.toHaveProperty("url");
 		expect(json).not.toHaveProperty("offers");
 		expect(json).not.toHaveProperty("recordedIn");
 	});

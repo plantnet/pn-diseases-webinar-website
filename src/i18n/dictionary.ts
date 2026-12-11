@@ -4,6 +4,15 @@ export interface Speaker {
 	name: string;
 	organisation: string;
 	role: string;
+	/** `https://` link to the speaker's professional page. */
+	url?: string;
+}
+
+export interface ProgrammeItem {
+	/** Wall-clock time as shown, e.g. "14 h 15". */
+	time: string;
+	title: string;
+	speaker?: string;
 }
 
 export interface Stat {
@@ -35,6 +44,9 @@ export interface Dictionary {
 		eyebrow: string;
 		heading: string;
 		lede: string;
+		/** Bold prefix of the audience line, with its colon. */
+		audienceLabel: string;
+		audience: string;
 	};
 	event: {
 		/** BCP 47 tag for Intl date formatting, e.g. "fr-FR". */
@@ -46,6 +58,8 @@ export interface Dictionary {
 		localTime: (time: string, utcOffset: string, date: string | undefined) => string;
 		registerLabel: string;
 		registrationSoon: string;
+		/** Shown under the registration button, or under the notice while the form is not online. */
+		registrationRequired: string;
 		addToCalendar: string;
 		calendarGoogle: string;
 		calendarOutlook: string;
@@ -60,6 +74,12 @@ export interface Dictionary {
 		calendarTitle: string;
 		calendarLocation: string;
 		calendarDescription: (pageUrl: string) => string;
+	};
+	programme: {
+		heading: string;
+		/** Shown instead of the list while `items` is empty. */
+		upcoming: string;
+		items: ProgrammeItem[];
 	};
 	speakers: {
 		heading: string;
