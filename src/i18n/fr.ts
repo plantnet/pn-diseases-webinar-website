@@ -14,17 +14,22 @@ export const fr: Dictionary = {
 		eyebrow: "Webinaire en ligne",
 		heading: "Webinaire Pl@ntNet : identification des maladies et ravageurs des plantes",
 		lede: "Découvrez les travaux récents de Pl@ntNet sur la reconnaissance des maladies et ravageurs des plantes, et aidez-nous à améliorer le modèle en partageant vos observations de terrain.",
+		audienceLabel: "Public visé\u00a0:",
+		audience:
+			"chercheurs, conseillers et techniciens agricoles, observateurs de terrain… ayant des connaissance en matière des maladies et ravageurs des plantes.",
 	},
 	event: {
 		intlLocale: "fr-FR",
 		time: (hours, minutes) => (minutes === "00" ? `${hours} h` : `${hours} h ${minutes}`),
 		timeRange: (from, to) => `de ${from} à ${to}`,
 		timeZone: (utcOffset) => `heure de Paris (${utcOffset})`,
-		format: "En ligne, en français",
+		format: "En ligne, en français, sur inscription",
 		localTime: (time, utcOffset, date) =>
 			`Soit ${date ? `le ${date}, ` : ""}${time} dans votre fuseau horaire (${utcOffset}).`,
 		registerLabel: "S'inscrire",
 		registrationSoon: "Inscriptions bientôt ouvertes",
+		registrationRequired:
+			"Inscription gratuite et obligatoire\u00a0: le lien de connexion est envoyé par e-mail aux personnes inscrites.",
 		addToCalendar: "Ajouter à mon agenda",
 		calendarGoogle: "Google Agenda",
 		calendarOutlook: "Outlook",
@@ -40,7 +45,13 @@ export const fr: Dictionary = {
 		slides: "Télécharger les diapositives",
 		calendarTitle: "Webinaire Pl@ntNet : identification des maladies et ravageurs des plantes",
 		calendarLocation: "En ligne",
-		calendarDescription: (pageUrl) => `Programme, lien de connexion et inscription : ${pageUrl}`,
+		calendarDescription: (pageUrl) =>
+			`Le lien de connexion est envoyé par e-mail aux personnes inscrites. Programme et inscription\u00a0: ${pageUrl}`,
+	},
+	programme: {
+		heading: "Programme",
+		upcoming: "Le programme détaillé sera publié ici prochainement.",
+		items: [],
 	},
 	speakers: {
 		heading: "Intervenants",
@@ -49,11 +60,13 @@ export const fr: Dictionary = {
 				name: "Thomas Paillot",
 				organisation: "Inria",
 				role: "Ingénieur logiciel",
+				url: "https://www.linkedin.com/in/thomaspaillot/",
 			},
 			{
 				name: "Lydia Bousset-Vaslin",
 				organisation: "INRAE",
-				role: "Chercheuse en épidémiologie",
+				role: "Chargée de recherche",
+				url: "https://igepp.hub.inrae.fr/annuaire/bousset-vaslin-lydia",
 			},
 		],
 	},
@@ -110,9 +123,9 @@ export const fr: Dictionary = {
 		registration: {
 			question: "Comment m'inscrire\u00a0?",
 			answerSoon:
-				"Le formulaire d'inscription sera accessible en haut de cette page dès son ouverture. Le lien de connexion sera envoyé aux personnes inscrites.",
+				"Le formulaire d'inscription sera accessible en haut de cette page dès son ouverture. L'inscription est obligatoire\u00a0: le lien de connexion est envoyé uniquement par e-mail aux personnes inscrites.",
 			answerOpen:
-				"Avec le bouton «\u00a0S'inscrire\u00a0» en haut de cette page. Le lien de connexion sera envoyé aux personnes inscrites.",
+				"Avec le bouton «\u00a0S'inscrire\u00a0» en haut de cette page. L'inscription est obligatoire\u00a0: le lien de connexion est envoyé uniquement par e-mail aux personnes inscrites.",
 		},
 		items: [
 			{

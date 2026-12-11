@@ -25,7 +25,7 @@ describe("share image", () => {
 			format: fr.event.format,
 		});
 		expect(shareImageAlt(content)).toBe(
-			`${fr.hero.heading} — mardi 2 février 2027, de 14 h à 16 h, heure de Paris (UTC+1). En ligne, en français.`,
+			`${fr.hero.heading} — mardi 2 février 2027, de 14 h à 16 h, heure de Paris (UTC+1). En ligne, en français, sur inscription.`,
 		);
 	});
 

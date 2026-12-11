@@ -123,6 +123,11 @@ svg {
 	background: var(--brand-background-subtle);
 }
 
+/* Two sections on the same background read as one band: without this, their paddings stack into a double gap. */
+.section:not(.tinted) + .section:not(.tinted) {
+	padding-top: 0;
+}
+
 .section > .container > h2 {
 	margin-bottom: var(--space-6);
 }

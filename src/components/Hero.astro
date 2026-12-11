@@ -24,6 +24,7 @@ const { event, phase, calendarLinks, t } = Astro.props;
 			<p class="eyebrow">{t.hero.eyebrow}</p>
 			<h1 id="hero-heading">{t.hero.heading}</h1>
 			<p class="lede">{t.hero.lede}</p>
+			<p class="audience"><strong>{t.hero.audienceLabel}</strong> {t.hero.audience}</p>
 		</div>
 		<EventCard event={event} phase={phase} calendarLinks={calendarLinks} t={t.event} />
 		</div>
@@ -56,11 +57,19 @@ const { event, phase, calendarLinks, t } = Astro.props;
 	text-transform: uppercase;
 }
 
-.lede {
+.lede,
+.audience {
 	max-width: 40rem;
-	margin-bottom: 0;
+}
+
+.lede {
+	margin-bottom: var(--space-4);
 	color: var(--text-subtle);
 	font-size: var(--fs1);
+}
+
+.audience {
+	margin-bottom: 0;
 }
 
 @media (min-width: 60rem) {

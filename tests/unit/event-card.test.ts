@@ -46,6 +46,9 @@ describe("EventCard", () => {
 		const upcoming = card.querySelector('[data-when="upcoming"]');
 		expect(upcoming?.textContent).toContain(fr.event.registrationSoon);
 		expect(upcoming?.querySelector(".register")).toBeNull();
+		expect(upcoming?.querySelector(".registration-required")?.textContent).toBe(
+			fr.event.registrationRequired,
+		);
 	});
 
 	it("links to the registration form when there is one", async () => {
@@ -56,6 +59,9 @@ describe("EventCard", () => {
 		const register = card.querySelector('[data-when="upcoming"] .register');
 		expect(register?.getAttribute("href")).toBe("https://forms.example.org/webinar");
 		expect(register?.textContent?.trim()).toBe(fr.event.registerLabel);
+		expect(card.querySelector('[data-when="upcoming"] .registration-required')?.textContent).toBe(
+			fr.event.registrationRequired,
+		);
 	});
 
 	it("offers the three calendar options, the file as a download", async () => {
