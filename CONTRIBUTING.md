@@ -114,7 +114,10 @@ Actions. `security` needs `security-events: write` to upload its report; on pull
 forks that upload is refused, and only the gate step's result counts.
 
 [Dependabot](.github/dependabot.yaml) opens weekly pull requests for npm packages and GitHub
-Actions. They are reviewed and merged by hand like any other change.
+Actions. They are reviewed and merged by hand like any other change. It does not propose TypeScript 7 or later:
+`@astrojs/check`, which runs `npm run check`, only accepts TypeScript 5 and 6 as a peer
+dependency, so `npm ci` fails with 7. The `ignore` entry in `dependabot.yaml` goes once a
+release of `@astrojs/check` accepts it.
 
 ## Submitting a change
 
