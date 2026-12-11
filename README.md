@@ -82,9 +82,11 @@ The page shows the registration button once `registrationUrl` is set, and switch
 the next deploy.
 
 The page texts, speakers and figures are in [`src/i18n/fr.ts`](src/i18n/fr.ts); the outbound
-links (contact address, app stores, project page) are in [`src/config/links.ts`](src/config/links.ts).
+links (contact address, app stores, web app pages, project page) are in [`src/config/links.ts`](src/config/links.ts).
 The partner logos are PNG or SVG files in [`src/assets/partners/`](src/assets/partners/), listed
-in [`src/config/partners.ts`](src/config/partners.ts).
+in [`src/config/partners.ts`](src/config/partners.ts); the showcase photos are in
+[`src/assets/showcase/`](src/assets/showcase/), listed with their credits in
+[`src/config/showcase.ts`](src/config/showcase.ts).
 Every change is published by a push to `main` (see below).
 
 ### Deployment

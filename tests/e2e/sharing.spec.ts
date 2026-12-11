@@ -9,11 +9,13 @@ test("the link preview image and canonical URL point at this deployment", async 
 	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", baseURL ?? "");
 
 	const imageUrl = await page.locator('meta[property="og:image"]').getAttribute("content");
-	expect(imageUrl).toBe(`${baseURL}share-image.png`);
+	expect(imageUrl).toBe(`${baseURL}share-image.jpg`);
 	const image = await request.get(imageUrl ?? "");
 	expect(image.ok()).toBe(true);
-	expect(image.headers()["content-type"]).toBe("image/png");
-	expect((await image.body()).length).toBeGreaterThan(10_000);
+	expect(image.headers()["content-type"]).toBe("image/jpeg");
+	const size = (await image.body()).length;
+	expect(size).toBeGreaterThan(10_000);
+	expect(size).toBeLessThan(300_000);
 });
 
 test("the structured data is valid JSON describing the event", async ({ page }) => {

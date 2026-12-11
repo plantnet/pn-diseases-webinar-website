@@ -8,12 +8,12 @@ loads no third-party resource.
 
 ```mermaid
 flowchart LR
-    i18n["src/i18n/<br/>texts per locale"] -->|"imported at build"| pages["src/pages/<br/>index.astro, webinaire.ics.ts,<br/>share-image.png.ts"]
+    i18n["src/i18n/<br/>texts per locale"] -->|"imported at build"| pages["src/pages/<br/>index.astro, webinaire.ics.ts,<br/>share-image.jpg.ts"]
     event["src/config/event.ts"] -->|"validated at build"| pages
     layouts["src/layouts/Base.astro"] -->|"wraps"| pages
     links["src/config/links.ts"] -->|"imported at build"| pages
     components["src/components/"] -->|"sections"| pages
-    components -->|"header, footer"| layouts
+    components -->|"footer"| layouts
     scripts["src/scripts/"] -->|"bundled module, in the browser"| visitor
     styles["src/styles/ + PT Sans"] -->|"bundled CSS and fonts"| layouts
     deployment["src/lib/deployment.ts"] -->|"site + base"| config["astro.config.ts"]
@@ -28,22 +28,28 @@ flowchart LR
 - **[`src/pages/`](src/pages/)** — one file per route. `index.astro` is the page itself. It picks
   the locale from Astro's i18n routing and passes the matching texts to its sections.
   [`webinaire.ics.ts`](src/pages/webinaire.ics.ts) is a static endpoint that writes the event as an
-  iCalendar file at build time; [`share-image.png.ts`](src/pages/share-image.png.ts) does the same
+  iCalendar file at build time; [`share-image.jpg.ts`](src/pages/share-image.jpg.ts) does the same
   for the link-preview image.
 - **[`src/config/event.ts`](src/config/event.ts)** — the webinar's facts: start, end, time zone,
   registration link, replay. The only file to edit when they change.
 - **[`src/config/links.ts`](src/config/links.ts)** — the outbound links: contact address,
-  Pl@ntNet and Pl@ntAgroEco sites, app stores, web app.
+  Pl@ntNet and Pl@ntAgroEco sites, the diseases and pests page of the web app, app stores, web app.
+- **[`src/config/showcase.ts`](src/config/showcase.ts)** — the three field photos of the showcase
+  section (a fungal disease, a bacterial disease, a pest), each with its photographer's name. Their
+  captions and alt texts are in the dictionary.
 - **[`src/config/partners.ts`](src/config/partners.ts)** — the partners shown in the footer, in
   order, each with its name (the logo's alt text) and its logo from `src/assets/partners/`.
 - **[`src/layouts/Base.astro`](src/layouts/Base.astro)** — the HTML document shell: `lang`,
-  `<head>` metadata, favicon, global styles and fonts, the skip link, the site header and footer
-  around the page's content. Every page renders through it.
+  `<head>` metadata, favicon, global styles and fonts, the skip link and the footer around the
+  page's content. There is no site header: the page has no menu, so the Pl@ntNet logo opens the
+  hero instead. Every page renders through it.
 - **[`src/components/`](src/components/)** — the building blocks of the page, one `.astro` file
   each, with their styles scoped to them. Each takes its slice of the locale's dictionary as a
   prop and holds no text of its own. The page is, in order: `Hero` (with the `EventCard`, which
   holds the schedule, `AddToCalendar` and `Replay`), `Speakers`, `Showcase`, `Contribute` and
-  `Faq`, between `SiteHeader` and `SiteFooter`, which opens with the `Partners` logo strip.
+  `Faq`, followed by `SiteFooter`, which opens with the `Partners` logo strip. The App Store and
+  Google Play links use the stores' official French badges, kept as SVG files in
+  `src/assets/stores/`.
 - **[`src/scripts/`](src/scripts/)** — the only code that runs in the browser, bundled by Astro
   into one small module. [`event-card.ts`](src/scripts/event-card.ts) keeps the event card's phase
   current and adds the visitor's local time; [`video.ts`](src/scripts/video.ts) loads the YouTube
@@ -75,8 +81,8 @@ flowchart LR
   locale's dictionary: the human-readable schedule, the same in the visitor's time zone, and the
   `CalendarEvent` and share-image content for that locale.
 - **[`src/lib/share-image.ts`](src/lib/share-image.ts)** — lays out the 1200×630 link-preview image
-  and renders it to PNG: `satori` turns the layout into SVG with the PT Sans font files, `resvg`
-  rasterises it.
+  and renders it to JPEG: `satori` turns the layout into SVG with the PT Sans font files and one
+  of the showcase photos, cropped by `sharp`; `resvg` rasterises it and `sharp` encodes the JPEG.
 - **[`src/lib/structured-data.ts`](src/lib/structured-data.ts)** — the event as a schema.org
   `Event` in JSON-LD, embedded in the page's `<head>` for search engines.
 - **[`astro.config.ts`](astro.config.ts)** — static output, deployment settings, i18n routing.
@@ -146,8 +152,13 @@ replay does need one, since the recording's id only exists in the config.
 - **The link preview is generated from the same facts as the page.** The share image, the
   description and the structured data take the date, times and texts from the event config and
   the dictionary, so a change of date updates the preview with no image to redraw by hand. The
-  image is a PNG, the one format every social network and messaging app accepts for Open Graph,
-  and it states the time zone, since it is seen without the page around it.
+  image is a JPEG, so that with a photo in it it stays far below the ~300 KB above which WhatsApp
+  shows no preview image, and it states the time zone and credits the photographer and the licence, since it is
+  seen without the page around it.
+- **Photos are cropped at build time.** The showcase photos are portrait field shots; Astro's
+  image service crops them to 4:3 and encodes them as WebP at two widths, so a visitor downloads
+  only the framing that is shown. The photos come from Pl@ntNet under CC BY-SA 4.0, so every
+  caption names the photographer and links the licence.
 - **The visitor's local time is added in the browser, and only when it differs.** The build
   cannot know where the page is read; the card states the Paris time, and the browser adds a
   line with the visitor's own times and UTC offset when their offset differs at the event's
@@ -156,11 +167,16 @@ replay does need one, since the recording's id only exists in the config.
   clicking the button inserts a `youtube-nocookie.com` player. Until then the page makes no
   request to YouTube, which keeps the "no third-party requests" property on page load.
 - **No registration button without a form.** While `registrationUrl` is absent the card says
-  registration opens soon, rather than showing a button that leads nowhere.
+  registration opens soon, rather than showing a button that leads nowhere, and the FAQ's "how
+  do I register" answer says the same; once it is set, both point at the button.
+- **The replay takes the full width of the hero.** In the `replay` phase the hero's two columns
+  collapse into one (CSS `:has()` on the card's `data-phase`), so the video is not squeezed into
+  the side column next to the heading.
 - **Partner logos sit on a white strip in both colour schemes.** They are third-party artwork
   with dark parts (the France 2030 navy, the Pl@ntAgroEco wordmark) and no light variant, so
   instead of recolouring them the strip keeps the background they were designed for. A
-  near-square logo is drawn taller than the wordmarks so that it does not look smaller.
+  near-square logo is drawn taller than the wordmarks so that it does not look smaller. Each logo
+  is generated at its displayed height and at twice that, for high-density screens.
 - **One logo file for both colour schemes.** The Pl@ntNet wordmark exists in a dark and a white
   variant with identical shapes. The site keeps one inlined SVG whose wordmark uses
   `currentColor`, set from `--logo-ink`, so it follows the colour scheme without a second file or
@@ -190,7 +206,8 @@ replay does need one, since the recording's id only exists in the config.
 
 - Every content change requires a rebuild and redeploy; the site has no server-side logic.
 - GitHub Pages serves no custom HTTP headers, so security headers such as a Content Security
-  Policy can only be set through `<meta>` tags.
+  Policy can only be set through `<meta>` tags, and every file, fingerprinted assets included,
+  is cached by browsers for ten minutes only.
 - Social networks and messaging apps cache a link's preview when it is first shared; a later
   change to the title, description or image shows only once they fetch the page again, which
   some do on request through their own debugging tools and others only after a delay.

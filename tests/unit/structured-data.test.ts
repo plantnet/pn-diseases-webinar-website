@@ -14,7 +14,7 @@ function data(input: EventInput): EventPageData {
 		name: "Webinaire",
 		description: "Description",
 		pageUrl: "https://example.org/webinar/",
-		imageUrl: "https://example.org/webinar/share-image.png",
+		imageUrl: "https://example.org/webinar/share-image.jpg",
 		language: "fr",
 		speakers: [{ name: "Ada Lovelace", organisation: "Inria", role: "Chercheuse" }],
 		organiser: { name: "Pl@ntNet", url: "https://plantnet.org/" },

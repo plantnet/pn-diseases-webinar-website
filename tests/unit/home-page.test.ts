@@ -2,6 +2,7 @@ import type { Document } from "happy-dom";
 import { beforeAll, describe, expect, it } from "vitest";
 import { links } from "../../src/config/links";
 import { partners } from "../../src/config/partners";
+import { photoLicence, showcasePhotos } from "../../src/config/showcase";
 import { fr } from "../../src/i18n/fr";
 import Home from "../../src/pages/index.astro";
 import { renderToDocument } from "./render";
@@ -30,7 +31,7 @@ describe("home page", () => {
 		expect(meta("og:url")).toBe("https://plantnet.example.org/");
 		expect(meta("og:title")).toBe(fr.meta.title);
 		expect(meta("og:locale")).toBe("fr_FR");
-		expect(meta("og:image")).toBe("https://plantnet.example.org/share-image.png");
+		expect(meta("og:image")).toBe("https://plantnet.example.org/share-image.jpg");
 		expect(meta("og:image:alt")).toContain(fr.hero.heading);
 		expect(doc.querySelector('meta[name="twitter:card"]')?.getAttribute("content")).toBe(
 			"summary_large_image",
@@ -65,7 +66,7 @@ describe("home page", () => {
 		expect(doc.querySelectorAll(".person")).toHaveLength(fr.speakers.people.length);
 		expect(doc.querySelectorAll(".stat")).toHaveLength(fr.showcase.stats.length);
 		expect(doc.querySelectorAll(".step")).toHaveLength(fr.contribute.steps.length);
-		expect(doc.querySelectorAll("details")).toHaveLength(fr.faq.items.length);
+		expect(doc.querySelectorAll("details")).toHaveLength(fr.faq.items.length + 1);
 	});
 
 	it("links to the app stores, the web app and the project", () => {
@@ -75,6 +76,7 @@ describe("home page", () => {
 				links.appStore,
 				links.googlePlay,
 				links.webApp,
+				links.diseasesAndPests,
 				links.project,
 				links.plantnet,
 				`mailto:${links.contactEmail}`,
@@ -87,10 +89,23 @@ describe("home page", () => {
 		expect(alts).toEqual(partners.map((partner) => partner.name));
 	});
 
+	it("captions every showcase photo with its photographer and licence", () => {
+		const figures = [...doc.querySelectorAll("figure")];
+		expect(figures).toHaveLength(showcasePhotos.length);
+		figures.forEach((figure, index) => {
+			const photo = showcasePhotos[index];
+			expect(figure.querySelector("img")?.getAttribute("alt")).toBe(
+				fr.showcase.photos[photo?.key ?? "pest"].alt,
+			);
+			expect(figure.querySelector(".credit")?.textContent).toContain(photo?.credit);
+			expect(figure.querySelector(".credit a")?.getAttribute("href")).toBe(photoLicence.url);
+		});
+	});
+
 	it("labels the Pl@ntNet logo for assistive technologies", () => {
-		const logo = doc.querySelector("header svg");
+		const logo = doc.querySelector(".hero svg.logo");
 		expect(logo?.getAttribute("role")).toBe("img");
-		expect(logo?.getAttribute("aria-label")).toBe(fr.header.logoLabel);
+		expect(logo?.getAttribute("aria-label")).toBe(fr.hero.logoLabel);
 	});
 
 	it("has a skip link pointing at the main landmark", () => {

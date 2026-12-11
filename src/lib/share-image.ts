@@ -1,7 +1,9 @@
 import { Resvg } from "@resvg/resvg-js";
 import satori, { type SatoriOptions } from "satori";
+import sharp from "sharp";
 
 export const shareImageSize = { width: 1200, height: 630 } as const;
+const photoWidth = 400;
 
 export interface ShareImageContent {
 	heading: string;
@@ -15,6 +17,7 @@ export interface ShareImageAssets {
 	fonts: SatoriOptions["fonts"];
 	/** The Pl@ntNet logo as SVG markup, with a viewBox. */
 	logoSvg: string;
+	photo: { data: Uint8Array; credit: string };
 }
 
 type Style = Record<string, string | number>;
@@ -53,7 +56,21 @@ function capitalise(text: string): string {
 	return text.charAt(0).toLocaleUpperCase() + text.slice(1);
 }
 
-export function shareImageTree(content: ShareImageContent, assets: ShareImageAssets): Node {
+/** Crops the photo to the right-hand band of the image, small enough to embed. */
+export async function sharePhotoDataUri(photo: Uint8Array): Promise<string> {
+	const jpeg = await sharp(photo)
+		.rotate()
+		.resize(photoWidth, shareImageSize.height, { fit: "cover" })
+		.jpeg({ quality: 85 })
+		.toBuffer();
+	return `data:image/jpeg;base64,${jpeg.toString("base64")}`;
+}
+
+export function shareImageTree(
+	content: ShareImageContent,
+	assets: Pick<ShareImageAssets, "logoSvg">,
+	photo: { src: string; credit: string },
+): Node {
 	const logoHeight = 64;
 	const logo: Node = {
 		type: "img",
@@ -65,22 +82,19 @@ export function shareImageTree(content: ShareImageContent, assets: ShareImageAss
 		},
 	};
 
-	return box(
+	const text = box(
 		{
 			boxSizing: "border-box",
-			width: "100%",
+			flexGrow: 1,
 			height: "100%",
 			flexDirection: "column",
 			justifyContent: "space-between",
-			padding: "56px 72px",
-			background: colours.background,
+			padding: "48px 56px",
 			borderTop: `16px solid ${colours.accent}`,
-			fontFamily: "PT Sans",
-			color: colours.text,
 		},
 		[
 			box({}, logo),
-			box({ fontSize: 60, fontWeight: 700, lineHeight: 1.1 }, content.heading),
+			box({ fontSize: 54, fontWeight: 700, lineHeight: 1.1 }, content.heading),
 			box(
 				{
 					flexDirection: "column",
@@ -94,12 +108,46 @@ export function shareImageTree(content: ShareImageContent, assets: ShareImageAss
 				[
 					box({ fontWeight: 700 }, `${capitalise(content.date)}, ${content.time}`),
 					box(
-						{ marginTop: 4, fontSize: 26, color: colours.textSubtle },
+						{ marginTop: 4, fontSize: 24, color: colours.textSubtle },
 						`${capitalise(content.timeZone)} · ${content.format}`,
 					),
 				],
 			),
 		],
+	);
+
+	const picture = box({ position: "relative", width: photoWidth, height: "100%" }, [
+		{
+			type: "img",
+			props: {
+				src: photo.src,
+				style: { width: photoWidth, height: shareImageSize.height },
+			},
+		},
+		box(
+			{
+				position: "absolute",
+				right: 12,
+				bottom: 12,
+				padding: "4px 10px",
+				borderRadius: 6,
+				background: "rgba(0, 0, 0, 0.55)",
+				color: "#ffffff",
+				fontSize: 16,
+			},
+			photo.credit,
+		),
+	]);
+
+	return box(
+		{
+			width: "100%",
+			height: "100%",
+			background: colours.background,
+			fontFamily: "PT Sans",
+			color: colours.text,
+		},
+		[text, picture],
 	);
 }
 
@@ -107,10 +155,13 @@ export async function renderShareImage(
 	content: ShareImageContent,
 	assets: ShareImageAssets,
 ): Promise<Uint8Array<ArrayBuffer>> {
-	const svg = await satori(shareImageTree(content, assets), {
+	const photo = { src: await sharePhotoDataUri(assets.photo.data), credit: assets.photo.credit };
+	const svg = await satori(shareImageTree(content, assets, photo), {
 		...shareImageSize,
 		fonts: assets.fonts,
 	});
 	const png = new Resvg(svg, { fitTo: { mode: "width", value: shareImageSize.width } }).render();
-	return new Uint8Array(png.asPng());
+	// A JPEG stays well under the ~300 KB above which WhatsApp shows no preview image.
+	const jpeg = await sharp(png.asPng()).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
+	return new Uint8Array(jpeg);
 }
