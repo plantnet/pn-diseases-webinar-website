@@ -1,0 +1,72 @@
+---
+import { partners } from "../config/partners";
+import type { Dictionary } from "../i18n/dictionary";
+import Partners from "./Partners.astro";
+
+export interface FooterLinks {
+	plantnet: string;
+	project: string;
+	contactEmail: string;
+}
+
+interface Props {
+	t: Dictionary["footer"];
+	links: FooterLinks;
+}
+
+const { t, links } = Astro.props;
+---
+
+<footer class="site-footer">
+	<Partners heading={t.partnersHeading} partners={partners} />
+	<div class="container inner">
+		<div class="block">
+			<p>{t.about}</p>
+			<a href={links.plantnet}>{t.plantnetLinkLabel}</a>
+		</div>
+		<div class="block">
+			<p>{t.support}</p>
+			<a href={links.project}>{t.supportLinkLabel}</a>
+		</div>
+		<div class="block">
+			<p class="label">{t.contactLabel}</p>
+			<a href={`mailto:${links.contactEmail}`}>{links.contactEmail}</a>
+		</div>
+	</div>
+</footer>
+
+<style>
+.site-footer {
+	border-top: 1px solid var(--line);
+	background: var(--background-subtle);
+	color: var(--text-subtle);
+	font-size: var(--fs-1);
+}
+
+.inner {
+	display: grid;
+	gap: var(--space-6);
+	padding-block: var(--space-8);
+}
+
+.block {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-1);
+}
+
+p {
+	margin: 0;
+}
+
+.label {
+	font-weight: 700;
+}
+
+@media (min-width: 48rem) {
+	.inner {
+		grid-template-columns: 2fr 2fr 1fr;
+	}
+}
+</style>

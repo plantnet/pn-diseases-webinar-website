@@ -1,0 +1,41 @@
+---
+import type { Dictionary } from "../i18n/dictionary";
+
+export interface CalendarLinks {
+	google: string;
+	outlook: string;
+	file: string;
+}
+
+interface Props {
+	links: CalendarLinks;
+	t: Dictionary["event"];
+}
+
+const { links, t } = Astro.props;
+---
+
+<div class="add-to-calendar">
+	<p class="label">{t.addToCalendar}</p>
+	<ul>
+		<li><a class="button secondary" href={links.google}>{t.calendarGoogle}</a></li>
+		<li><a class="button secondary" href={links.outlook}>{t.calendarOutlook}</a></li>
+		<li><a class="button secondary" href={links.file} download>{t.calendarFile}</a></li>
+	</ul>
+</div>
+
+<style>
+.label {
+	margin-bottom: var(--space-2);
+	font-weight: 700;
+}
+
+ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+</style>

@@ -1,0 +1,83 @@
+---
+import type { Dictionary } from "../i18n/dictionary";
+import type { WebinarEvent } from "../lib/event";
+
+interface Props {
+	replay: NonNullable<WebinarEvent["replay"]>;
+	t: Dictionary["event"];
+}
+
+const { replay, t } = Astro.props;
+const watchUrl = `https://www.youtube.com/watch?v=${replay.youtubeId}`;
+---
+
+<div class="replay" data-video>
+	<h2 class="heading">{t.replayHeading}</h2>
+	<div class="frame" data-video-frame hidden>
+		<button
+			type="button"
+			class="button"
+			data-load-video
+			data-youtube-id={replay.youtubeId}
+			data-title={t.videoTitle}
+		>
+			{t.playHere}
+		</button>
+	</div>
+	<ul class="links">
+		<li><a class="button secondary" href={watchUrl}>{t.watchOnYoutube}</a></li>
+		{replay.slidesUrl && (
+			<li>
+				<a class="button secondary" href={replay.slidesUrl}>
+					{t.slides}
+				</a>
+			</li>
+		)}
+	</ul>
+</div>
+
+<script>
+import { enhanceVideos } from "../scripts/video";
+
+enhanceVideos(document);
+</script>
+
+<style>
+.heading {
+	font-size: var(--fs2);
+}
+
+.frame {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 16 / 9;
+	margin-bottom: var(--space-4);
+	padding: var(--space-4);
+	border-radius: var(--radius);
+	background: var(--olive-12);
+	text-align: center;
+}
+
+.frame[hidden] {
+	display: none;
+}
+
+.frame :global(iframe) {
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+.frame:has(:global(iframe)) {
+	padding: 0;
+}
+
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+</style>

@@ -1,0 +1,93 @@
+---
+import type { Dictionary } from "../i18n/dictionary";
+
+interface Props {
+	t: Dictionary["speakers"];
+}
+
+const { t } = Astro.props;
+
+function initials(name: string): string {
+	return name
+		.split(/[\s-]+/)
+		.slice(0, 2)
+		.map((part) => part.charAt(0))
+		.join("");
+}
+---
+
+<section class="section" aria-labelledby="speakers-heading">
+	<div class="container">
+		<h2 id="speakers-heading">{t.heading}</h2>
+		<ul class="people">
+			{t.people.map((person) => (
+				<li class="person">
+					<span class="avatar" aria-hidden="true">
+						{initials(person.name)}
+					</span>
+					<div>
+						<h3 class="name">{person.name}</h3>
+						<p class="organisation">{person.organisation}</p>
+						<p class="role">{person.role}</p>
+					</div>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<style>
+.people {
+	display: grid;
+	gap: var(--space-4);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.person {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--space-4);
+	padding: var(--space-6);
+	border: 1px solid var(--line);
+	border-radius: calc(var(--radius) * 2);
+}
+
+.avatar {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 3.5rem;
+	height: 3.5rem;
+	border-radius: 50%;
+	background: var(--brand-component);
+	color: var(--brand-text);
+	font-size: var(--fs1);
+	font-weight: 700;
+}
+
+.name {
+	margin-bottom: var(--space-1);
+	font-size: var(--fs1);
+}
+
+p {
+	margin: 0;
+}
+
+.organisation {
+	color: var(--brand-text-subtle);
+	font-weight: 700;
+}
+
+.role {
+	color: var(--text-subtle);
+}
+
+@media (min-width: 48rem) {
+	.people {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+</style>

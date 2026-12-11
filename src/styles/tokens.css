@@ -1,0 +1,118 @@
+/* Pl@ntNet palette: 12-step olive (neutral) and plant (brand) scales, light then dark. */
+:root {
+	color-scheme: light dark;
+
+	--olive-0: #ffffff;
+	--olive-1: #fcfdfc;
+	--olive-2: #f8faf8;
+	--olive-3: #eff1ef;
+	--olive-4: #e7e9e7;
+	--olive-5: #dfe2df;
+	--olive-6: #d7dad7;
+	--olive-7: #cccfcc;
+	--olive-8: #b9bcb8;
+	--olive-9: #898e87;
+	--olive-10: #7f847d;
+	--olive-11: #60655f;
+	--olive-12: #1d211c;
+
+	--plant-0: #ffffff;
+	--plant-1: #fbfcf8;
+	--plant-2: #f6f8ed;
+	--plant-3: #ebf0d6;
+	--plant-4: #dfe8bf;
+	--plant-5: #d2e0a4;
+	--plant-6: #c2d784;
+	--plant-7: #b0cd60;
+	--plant-8: #a0c24c;
+	--plant-9: #8eb533;
+	--plant-10: #7a992e;
+	--plant-11: #5f761e;
+	--plant-12: #394611;
+
+	--logo-ink: #362d31;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--olive-0: #000000;
+		--olive-1: #111210;
+		--olive-2: #181917;
+		--olive-3: #212220;
+		--olive-4: #282a27;
+		--olive-5: #2f312e;
+		--olive-6: #383a36;
+		--olive-7: #454843;
+		--olive-8: #5c625b;
+		--olive-9: #687066;
+		--olive-10: #767d74;
+		--olive-11: #afb5ad;
+		--olive-12: #eceeec;
+
+		--plant-0: #000000;
+		--plant-1: #0f120b;
+		--plant-2: #161912;
+		--plant-3: #222816;
+		--plant-4: #2c3715;
+		--plant-5: #37451a;
+		--plant-6: #42531f;
+		--plant-7: #4f6324;
+		--plant-8: #5c7428;
+		--plant-9: #8eb533;
+		--plant-10: #83a923;
+		--plant-11: #a1c84d;
+		--plant-12: #d4ecae;
+
+		--logo-ink: #ffffff;
+	}
+}
+
+:root {
+	--background: var(--olive-0);
+	--background-subtle: var(--olive-2);
+	--line: var(--olive-6);
+	--text: var(--olive-12);
+	--text-subtle: var(--olive-11);
+
+	--brand-background-subtle: var(--plant-2);
+	--brand-component: var(--plant-3);
+	--brand-line: var(--plant-6);
+	--brand-solid: var(--plant-9);
+	--brand-text: var(--plant-12);
+	--brand-text-subtle: var(--plant-11);
+
+	/* White on --plant-9 is 2.6:1, below WCAG AA; actions use the darker step 11 instead. */
+	--action: var(--plant-11);
+	--action-hover: var(--plant-12);
+	--action-text: var(--plant-0);
+
+	--ff-sans:
+		"PT Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans",
+		"Liberation Sans", Arial, sans-serif;
+
+	--fs-1: clamp(0.84rem, 0.81rem + 0.12vw, 0.9rem);
+	--fs0: clamp(1rem, 0.95rem + 0.24vw, 1.125rem);
+	--fs1: clamp(1.15rem, 1.07rem + 0.41vw, 1.35rem);
+	--fs2: clamp(1.37rem, 1.24rem + 0.65vw, 1.75rem);
+	--fs3: clamp(1.71rem, 1.48rem + 1.15vw, 2.4rem);
+	--fs4: clamp(2.05rem, 1.62rem + 2.15vw, 3.4rem);
+
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-6: 1.5rem;
+	--space-8: 2rem;
+	--space-12: 3rem;
+	--space-16: 4rem;
+
+	--gutter: var(--space-4);
+	--content-width: 72rem;
+	--radius: 0.375rem;
+}
+
+@media (min-width: 48rem) {
+	:root {
+		--gutter: var(--space-8);
+	}
+}

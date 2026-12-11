@@ -1,0 +1,87 @@
+---
+import "@fontsource/pt-sans/latin-400.css";
+import "@fontsource/pt-sans/latin-700.css";
+import "../styles/tokens.css";
+import "../styles/global.css";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { links } from "../config/links";
+import type { Locale } from "../i18n";
+import type { Dictionary } from "../i18n/dictionary";
+import { shareImageSize } from "../lib/share-image";
+import { withBase } from "../lib/url";
+
+export interface PageMeta {
+	description: string;
+	/** Absolute, canonical URL of the page. */
+	url: string;
+	image: { url: string; alt: string };
+	/** Serialised JSON-LD, see `serialiseJsonLd()`. */
+	jsonLd?: string;
+}
+
+interface Props {
+	locale: Locale;
+	t: Dictionary;
+	meta: PageMeta;
+}
+
+const { locale, t, meta } = Astro.props;
+---
+
+<!doctype html>
+<html lang={locale}>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="generator" content={Astro.generator}>
+		<title>{t.meta.title}</title>
+		<meta name="description" content={meta.description}>
+		<link rel="canonical" href={meta.url}>
+		<link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")}>
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content={t.meta.siteName}>
+		<meta property="og:locale" content={t.meta.ogLocale}>
+		<meta property="og:title" content={t.meta.title}>
+		<meta property="og:description" content={meta.description}>
+		<meta property="og:url" content={meta.url}>
+		<meta property="og:image" content={meta.image.url}>
+		<meta property="og:image:type" content="image/png">
+		<meta property="og:image:width" content={String(shareImageSize.width)}>
+		<meta property="og:image:height" content={String(shareImageSize.height)}>
+		<meta property="og:image:alt" content={meta.image.alt}>
+		<meta name="twitter:card" content="summary_large_image">
+		{meta.jsonLd && <script is:inline type="application/ld+json" set:html={meta.jsonLd} />}
+	</head>
+	<body>
+		<a class="skip-link" href="#main">{t.skipLink}</a>
+		<SiteHeader t={t.header} />
+		<main id="main" tabindex="-1">
+			<slot />
+		</main>
+		<SiteFooter t={t.footer} links={links} />
+	</body>
+</html>
+
+<style>
+.skip-link {
+	position: absolute;
+	top: var(--space-2);
+	left: var(--space-2);
+	z-index: 10;
+	padding: var(--space-2) var(--space-4);
+	border-radius: var(--radius);
+	background: var(--action);
+	color: var(--action-text);
+	font-weight: 700;
+	transform: translateY(-200%);
+}
+
+.skip-link:focus {
+	transform: none;
+}
+
+main:focus {
+	outline: none;
+}
+</style>

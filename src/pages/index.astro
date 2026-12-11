@@ -1,0 +1,58 @@
+---
+import Contribute from "../components/Contribute.astro";
+import Faq from "../components/Faq.astro";
+import Hero from "../components/Hero.astro";
+import Showcase from "../components/Showcase.astro";
+import Speakers from "../components/Speakers.astro";
+import { event } from "../config/event";
+import { links } from "../config/links";
+import { defaultLocale, getDictionary, isLocale } from "../i18n";
+import Base from "../layouts/Base.astro";
+import { googleCalendarUrl, outlookCalendarUrl } from "../lib/calendar";
+import { eventPhase } from "../lib/event-phase";
+import {
+	calendarEventFor,
+	scheduleFor,
+	shareImageAlt,
+	shareImageContentFor,
+} from "../lib/event-presentation";
+import { eventJsonLd, serialiseJsonLd } from "../lib/structured-data";
+import { absoluteUrl, withBase } from "../lib/url";
+
+const locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : defaultLocale;
+const t = getDictionary(locale);
+const pageUrl = absoluteUrl("", Astro.site);
+const imageUrl = absoluteUrl("share-image.png", Astro.site);
+const description = t.meta.description(scheduleFor(event, t.event).date);
+const meta = {
+	description,
+	url: pageUrl,
+	image: { url: imageUrl, alt: shareImageAlt(shareImageContentFor(event, t)) },
+	jsonLd: serialiseJsonLd(
+		eventJsonLd({
+			event,
+			name: t.event.calendarTitle,
+			description,
+			pageUrl,
+			imageUrl,
+			language: locale,
+			speakers: t.speakers.people,
+			organiser: { name: t.meta.siteName, url: links.plantnet },
+		}),
+	),
+};
+const calendarEvent = calendarEventFor(event, t.event, pageUrl);
+const calendarLinks = {
+	google: googleCalendarUrl(calendarEvent),
+	outlook: outlookCalendarUrl(calendarEvent),
+	file: withBase("webinaire.ics"),
+};
+---
+
+<Base locale={locale} t={t} meta={meta}>
+	<Hero event={event} phase={eventPhase(event, new Date())} calendarLinks={calendarLinks} t={t} />
+	<Speakers t={t.speakers} />
+	<Showcase t={t.showcase} projectUrl={links.project} />
+	<Contribute t={t.contribute} appLinks={links} />
+	<Faq t={t.faq} />
+</Base>

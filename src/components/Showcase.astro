@@ -1,0 +1,67 @@
+---
+import type { Dictionary } from "../i18n/dictionary";
+
+interface Props {
+	t: Dictionary["showcase"];
+	projectUrl: string;
+}
+
+const { t, projectUrl } = Astro.props;
+---
+
+<section class="section tinted" aria-labelledby="showcase-heading">
+	<div class="container">
+		<h2 id="showcase-heading">{t.heading}</h2>
+		<p class="intro">{t.intro}</p>
+		<ul class="stats">
+			{t.stats.map((stat) => (
+				<li class="stat">
+					<span class="value">{stat.value}</span>
+					<span class="label">{stat.label}</span>
+				</li>
+			))}
+		</ul>
+		<a href={projectUrl}>{t.projectLinkLabel}</a>
+	</div>
+</section>
+
+<style>
+.intro {
+	max-width: 44rem;
+	margin-bottom: var(--space-8);
+}
+
+.stats {
+	display: grid;
+	gap: var(--space-4);
+	margin: 0 0 var(--space-8);
+	padding: 0;
+	list-style: none;
+}
+
+.stat {
+	display: flex;
+	flex-direction: column;
+	padding: var(--space-6);
+	border-radius: calc(var(--radius) * 2);
+	background: var(--background);
+}
+
+.value {
+	color: var(--brand-text-subtle);
+	font-size: var(--fs4);
+	font-weight: 700;
+	line-height: 1;
+}
+
+.label {
+	margin-top: var(--space-2);
+	color: var(--text-subtle);
+}
+
+@media (min-width: 48rem) {
+	.stats {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+</style>

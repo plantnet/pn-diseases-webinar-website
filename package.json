@@ -1,0 +1,40 @@
+{
+	"name": "pn-diseases-webinar-website",
+	"type": "module",
+	"engines": {
+		"node": "^24.24.0"
+	},
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build",
+		"preview": "astro preview",
+		"astro": "astro",
+		"check": "astro check",
+		"lint": "biome check",
+		"format": "biome check --write",
+		"test": "vitest run",
+		"test:e2e": "playwright test"
+	},
+	"dependencies": {
+		"@fontsource/pt-sans": "5.3.1",
+		"@resvg/resvg-js": "2.6.2",
+		"astro": "7.5.0",
+		"satori": "0.64.3"
+	},
+	"devDependencies": {
+		"@astrojs/check": "0.9.12",
+		"@axe-core/playwright": "4.14.1",
+		"@biomejs/biome": "2.6.10",
+		"@playwright/test": "1.65.2",
+		"happy-dom": "21.0.4",
+		"typescript": "6.0.3",
+		"vitest": "5.1.2"
+	},
+	"private": true,
+	"description": "Single-page website announcing the Pl@ntNet plant disease and pest identification webinar",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/plantnet/pn-diseases-webinar-website.git"
+	},
+	"homepage": "https://plantnet.github.io/pn-diseases-webinar-website/"
+}

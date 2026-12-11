@@ -1,0 +1,149 @@
+---
+import type { Dictionary } from "../i18n/dictionary";
+import type { WebinarEvent } from "../lib/event";
+import type { EventPhase } from "../lib/event-phase";
+import { scheduleFor } from "../lib/event-presentation";
+import AddToCalendar, { type CalendarLinks } from "./AddToCalendar.astro";
+import Replay from "./Replay.astro";
+
+interface Props {
+	event: WebinarEvent;
+	phase: EventPhase;
+	calendarLinks: CalendarLinks;
+	t: Dictionary["event"];
+}
+
+const { event, phase, calendarLinks, t } = Astro.props;
+const schedule = scheduleFor(event, t);
+---
+
+<div
+	class="event-card"
+	data-event-card
+	data-phase={phase}
+	data-start={event.start.toISOString()}
+	data-end={event.end.toISOString()}
+	data-time-zone={event.timeZone}
+	data-has-replay={String(Boolean(event.replay))}
+>
+	<p class="date">
+		<time datetime={event.start.toISOString()}>{schedule.date}</time>
+	</p>
+	<p class="time">{schedule.time}</p>
+	<p class="zone">{schedule.timeZone}</p>
+	<p class="format">{t.format}</p>
+	<p class="local-time" data-local-time hidden></p>
+
+	<div class="status" data-when="upcoming">
+		{event.registrationUrl ? (
+			<a class="button register" href={event.registrationUrl}>
+				{t.registerLabel}
+			</a>
+		) : (
+			<p class="notice">{t.registrationSoon}</p>
+		)}
+		<AddToCalendar links={calendarLinks} t={t} />
+	</div>
+	<div class="status" data-when="live">
+		<p class="notice">{t.live}</p>
+	</div>
+	<div class="status" data-when="ended">
+		<p class="notice">{t.ended(schedule.date)}</p>
+	</div>
+	{event.replay && (
+		<div class="status" data-when="replay">
+			<Replay replay={event.replay} t={t} />
+		</div>
+	)}
+</div>
+
+<script>
+import { enhanceEventCards } from "../scripts/event-card";
+
+enhanceEventCards(document);
+</script>
+
+<style>
+.event-card {
+	padding: var(--space-6);
+	border: 1px solid var(--brand-line);
+	border-radius: calc(var(--radius) * 2);
+	background: var(--background);
+}
+
+p {
+	margin: 0;
+}
+
+.date {
+	font-size: var(--fs2);
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.date time {
+	display: inline-block;
+}
+
+.date time::first-letter {
+	text-transform: uppercase;
+}
+
+.time {
+	font-size: var(--fs1);
+}
+
+.zone,
+.local-time {
+	color: var(--text-subtle);
+	font-size: var(--fs-1);
+}
+
+.local-time {
+	margin-top: var(--space-1);
+}
+
+.format {
+	margin-top: var(--space-2);
+	font-weight: 700;
+}
+
+.status {
+	display: none;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-6);
+	margin-top: var(--space-6);
+	padding-top: var(--space-6);
+	border-top: 1px solid var(--line);
+}
+
+.status[data-when="replay"] {
+	align-items: stretch;
+}
+
+[data-phase="upcoming"] > [data-when="upcoming"],
+[data-phase="live"] > [data-when="live"],
+[data-phase="ended"] > [data-when="ended"],
+[data-phase="replay"] > [data-when="replay"] {
+	display: flex;
+}
+
+.notice {
+	padding: var(--space-2) var(--space-4);
+	border-radius: var(--radius);
+	background: var(--brand-component);
+	color: var(--brand-text);
+	font-weight: 700;
+}
+
+.register {
+	width: 100%;
+}
+
+@media (min-width: 30rem) {
+	.register {
+		width: auto;
+	}
+}
+</style>

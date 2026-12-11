@@ -1,0 +1,62 @@
+---
+import { Image } from "astro:assets";
+import type { Partner } from "../config/partners";
+
+interface Props {
+	heading: string;
+	partners: readonly Partner[];
+}
+
+const { heading, partners } = Astro.props;
+
+// A near-square mark at the same height as a wordmark looks much smaller, so it gets more height.
+const isCompact = (partner: Partner) => partner.logo.width / partner.logo.height < 1.5;
+---
+
+<div class="partners">
+	<h2 class="visually-hidden">{heading}</h2>
+	<ul>
+		{partners.map((partner) => (
+			<li class:list={{ compact: isCompact(partner) }}>
+				<Image src={partner.logo} alt={partner.name} height={112} />
+			</li>
+		))}
+	</ul>
+</div>
+
+<style>
+.partners {
+	background: #fff;
+}
+
+ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-6) var(--space-8);
+	max-width: var(--content-width);
+	margin: 0 auto;
+	padding: var(--space-6) var(--gutter);
+	list-style: none;
+}
+
+img {
+	width: auto;
+	height: 2.25rem;
+}
+
+.compact img {
+	height: 3.5rem;
+}
+
+@media (min-width: 48rem) {
+	img {
+		height: 2.75rem;
+	}
+
+	.compact img {
+		height: 4rem;
+	}
+}
+</style>

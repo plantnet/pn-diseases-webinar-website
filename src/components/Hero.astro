@@ -1,0 +1,66 @@
+---
+import type { Dictionary } from "../i18n/dictionary";
+import type { WebinarEvent } from "../lib/event";
+import type { EventPhase } from "../lib/event-phase";
+import type { CalendarLinks } from "./AddToCalendar.astro";
+import EventCard from "./EventCard.astro";
+
+interface Props {
+	event: WebinarEvent;
+	phase: EventPhase;
+	calendarLinks: CalendarLinks;
+	t: Pick<Dictionary, "hero" | "event">;
+}
+
+const { event, phase, calendarLinks, t } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-heading">
+	<div class="container layout">
+		<div class="intro">
+			<p class="eyebrow">{t.hero.eyebrow}</p>
+			<h1 id="hero-heading">{t.hero.heading}</h1>
+			<p class="lede">{t.hero.lede}</p>
+		</div>
+		<EventCard event={event} phase={phase} calendarLinks={calendarLinks} t={t.event} />
+	</div>
+</section>
+
+<style>
+.hero {
+	padding-block: var(--space-12);
+	background: var(--brand-background-subtle);
+}
+
+.layout {
+	display: grid;
+	gap: var(--space-8);
+}
+
+.eyebrow {
+	margin-bottom: var(--space-2);
+	color: var(--brand-text-subtle);
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.lede {
+	max-width: 40rem;
+	margin-bottom: 0;
+	color: var(--text-subtle);
+	font-size: var(--fs1);
+}
+
+@media (min-width: 60rem) {
+	.hero {
+		padding-block: var(--space-16);
+	}
+
+	.layout {
+		grid-template-columns: 3fr 2fr;
+		align-items: center;
+		gap: var(--space-12);
+	}
+}
+</style>
