@@ -22,7 +22,7 @@ import { absoluteUrl, withBase } from "../lib/url";
 const locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : defaultLocale;
 const t = getDictionary(locale);
 const pageUrl = absoluteUrl("", Astro.site);
-const imageUrl = absoluteUrl("share-image.png", Astro.site);
+const imageUrl = absoluteUrl("share-image.jpg", Astro.site);
 const description = t.meta.description(scheduleFor(event, t.event).date);
 const meta = {
 	description,
@@ -52,7 +52,7 @@ const calendarLinks = {
 <Base locale={locale} t={t} meta={meta}>
 	<Hero event={event} phase={eventPhase(event, new Date())} calendarLinks={calendarLinks} t={t} />
 	<Speakers t={t.speakers} />
-	<Showcase t={t.showcase} projectUrl={links.project} />
+	<Showcase t={t.showcase} diseasesUrl={links.diseasesAndPests} />
 	<Contribute t={t.contribute} appLinks={links} />
-	<Faq t={t.faq} />
+	<Faq t={t.faq} registrationOpen={Boolean(event.registrationUrl)} />
 </Base>

@@ -1,18 +1,43 @@
 ---
+import { Image } from "astro:assets";
+import { photoLicence, showcasePhotos } from "../config/showcase";
 import type { Dictionary } from "../i18n/dictionary";
 
 interface Props {
 	t: Dictionary["showcase"];
-	projectUrl: string;
+	diseasesUrl: string;
 }
 
-const { t, projectUrl } = Astro.props;
+const { t, diseasesUrl } = Astro.props;
 ---
 
 <section class="section tinted" aria-labelledby="showcase-heading">
 	<div class="container">
 		<h2 id="showcase-heading">{t.heading}</h2>
 		<p class="intro">{t.intro}</p>
+		<ul class="photos">
+			{showcasePhotos.map((photo) => (
+				<li>
+					<figure>
+						<Image
+							src={photo.image}
+							alt={t.photos[photo.key].alt}
+							width={800}
+							height={600}
+							fit="cover"
+							widths={[400, 800]}
+							sizes="(min-width: 75rem) 23rem, (min-width: 48rem) 30vw, 100vw"
+						/>
+						<figcaption>
+							<span class="caption">{t.photos[photo.key].caption}</span>
+							<span class="credit">
+								{t.photoCredit} {photo.credit}, <a href={photoLicence.url}>{photoLicence.name}</a>
+							</span>
+						</figcaption>
+					</figure>
+				</li>
+			))}
+		</ul>
 		<ul class="stats">
 			{t.stats.map((stat) => (
 				<li class="stat">
@@ -21,7 +46,7 @@ const { t, projectUrl } = Astro.props;
 				</li>
 			))}
 		</ul>
-		<a href={projectUrl}>{t.projectLinkLabel}</a>
+		<a href={diseasesUrl}>{t.diseasesLinkLabel}</a>
 	</div>
 </section>
 
@@ -29,6 +54,41 @@ const { t, projectUrl } = Astro.props;
 .intro {
 	max-width: 44rem;
 	margin-bottom: var(--space-8);
+}
+
+.photos {
+	display: grid;
+	gap: var(--space-4);
+	margin: 0 0 var(--space-8);
+	padding: 0;
+	list-style: none;
+}
+
+figure {
+	margin: 0;
+}
+
+figure img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: calc(var(--radius) * 2);
+}
+
+figcaption {
+	display: flex;
+	flex-direction: column;
+	margin-top: var(--space-2);
+}
+
+.caption {
+	font-weight: 700;
+}
+
+.credit,
+.credit a {
+	color: var(--text-subtle);
+	font-size: var(--fs-1);
 }
 
 .stats {
@@ -60,6 +120,7 @@ const { t, projectUrl } = Astro.props;
 }
 
 @media (min-width: 48rem) {
+	.photos,
 	.stats {
 		grid-template-columns: repeat(3, 1fr);
 	}

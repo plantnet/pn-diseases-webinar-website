@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
+import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import logoSvg from "../../src/assets/plantnet-logo-title.svg?raw";
 import { fr } from "../../src/i18n/fr";
@@ -28,16 +29,21 @@ describe("share image", () => {
 		);
 	});
 
-	it("renders a 1200×630 PNG", async () => {
+	it("renders a 1200×630 JPEG small enough for every link preview", async () => {
 		const require = createRequire(import.meta.url);
 		const fontPath = require.resolve("@fontsource/pt-sans/files/pt-sans-latin-700-normal.woff");
-		const png = await renderShareImage(content, {
+		const jpeg = await renderShareImage(content, {
 			fonts: [{ name: "PT Sans", data: await readFile(fontPath), weight: 700, style: "normal" }],
 			logoSvg,
+			photo: {
+				data: await readFile(
+					new URL("../../src/assets/showcase/citrus-canker.jpg", import.meta.url),
+				),
+				credit: "Photo : Samuel Nibouche",
+			},
 		});
-		const view = new DataView(png.buffer);
-		expect([...png.subarray(1, 4)].map((c) => String.fromCharCode(c)).join("")).toBe("PNG");
-		expect(view.getUint32(16)).toBe(shareImageSize.width);
-		expect(view.getUint32(20)).toBe(shareImageSize.height);
+		const { format, width, height } = await sharp(jpeg).metadata();
+		expect({ format, width, height }).toEqual({ format: "jpeg", ...shareImageSize });
+		expect(jpeg.length).toBeLessThan(300_000);
 	});
 });

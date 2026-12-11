@@ -18,7 +18,12 @@ const isCompact = (partner: Partner) => partner.logo.width / partner.logo.height
 	<ul>
 		{partners.map((partner) => (
 			<li class:list={{ compact: isCompact(partner) }}>
-				<Image src={partner.logo} alt={partner.name} height={112} />
+				<Image
+					src={partner.logo}
+					alt={partner.name}
+					height={isCompact(partner) ? 64 : 44}
+					densities={[1, 2]}
+				/>
 			</li>
 		))}
 	</ul>

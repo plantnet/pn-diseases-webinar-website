@@ -1,4 +1,5 @@
 ---
+import Logo from "../assets/plantnet-logo-title.svg";
 import type { Dictionary } from "../i18n/dictionary";
 import type { WebinarEvent } from "../lib/event";
 import type { EventPhase } from "../lib/event-phase";
@@ -16,20 +17,30 @@ const { event, phase, calendarLinks, t } = Astro.props;
 ---
 
 <section class="hero" aria-labelledby="hero-heading">
-	<div class="container layout">
+	<div class="container">
+		<Logo class="logo" role="img" aria-label={t.hero.logoLabel} />
+		<div class="layout">
 		<div class="intro">
 			<p class="eyebrow">{t.hero.eyebrow}</p>
 			<h1 id="hero-heading">{t.hero.heading}</h1>
 			<p class="lede">{t.hero.lede}</p>
 		</div>
 		<EventCard event={event} phase={phase} calendarLinks={calendarLinks} t={t.event} />
+		</div>
 	</div>
 </section>
 
 <style>
 .hero {
-	padding-block: var(--space-12);
+	padding-block: var(--space-6) var(--space-12);
 	background: var(--brand-background-subtle);
+}
+
+.logo {
+	width: auto;
+	height: 1.75rem;
+	margin-bottom: var(--space-8);
+	color: var(--logo-ink);
 }
 
 .layout {
@@ -54,13 +65,24 @@ const { event, phase, calendarLinks, t } = Astro.props;
 
 @media (min-width: 60rem) {
 	.hero {
-		padding-block: var(--space-16);
+		padding-block: var(--space-8) var(--space-16);
+	}
+
+	.logo {
+		height: 2rem;
+		margin-bottom: var(--space-12);
 	}
 
 	.layout {
 		grid-template-columns: 3fr 2fr;
 		align-items: center;
 		gap: var(--space-12);
+	}
+
+	/* The recording needs more room than the side column gives it. */
+	.layout:has([data-phase="replay"]) {
+		grid-template-columns: minmax(0, 48rem);
+		gap: var(--space-8);
 	}
 }
 </style>

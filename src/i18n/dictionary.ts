@@ -1,3 +1,5 @@
+import type { ShowcasePhotoKey } from "../config/showcase";
+
 export interface Speaker {
 	name: string;
 	organisation: string;
@@ -28,10 +30,8 @@ export interface Dictionary {
 		siteName: string;
 	};
 	skipLink: string;
-	header: {
-		logoLabel: string;
-	};
 	hero: {
+		logoLabel: string;
 		eyebrow: string;
 		heading: string;
 		lede: string;
@@ -69,18 +69,25 @@ export interface Dictionary {
 		heading: string;
 		intro: string;
 		stats: Stat[];
-		projectLinkLabel: string;
+		photos: Record<ShowcasePhotoKey, { caption: string; alt: string }>;
+		/** Prefixes each photographer's name. */
+		photoCredit: string;
+		diseasesLinkLabel: string;
 	};
 	contribute: {
 		heading: string;
 		intro: string;
 		steps: Step[];
+		/** Alt text of the official App Store badge. */
 		appStore: string;
+		/** Alt text of the official Google Play badge. */
 		googlePlay: string;
 		webApp: string;
 	};
 	faq: {
 		heading: string;
+		/** Asked first; the answer depends on whether the registration form is online. */
+		registration: { question: string; answerSoon: string; answerOpen: string };
 		items: Question[];
 	};
 	footer: {

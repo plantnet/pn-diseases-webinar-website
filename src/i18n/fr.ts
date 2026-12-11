@@ -9,10 +9,8 @@ export const fr: Dictionary = {
 		siteName: "Pl@ntNet",
 	},
 	skipLink: "Aller au contenu principal",
-	header: {
-		logoLabel: "Pl@ntNet",
-	},
 	hero: {
+		logoLabel: "Pl@ntNet",
 		eyebrow: "Webinaire en ligne",
 		heading: "Webinaire Pl@ntNet : identification des maladies et ravageurs des plantes",
 		lede: "Découvrez les travaux récents de Pl@ntNet sur la reconnaissance des maladies et ravageurs des plantes, et aidez-nous à améliorer le modèle en partageant vos observations de terrain.",
@@ -31,7 +29,7 @@ export const fr: Dictionary = {
 		calendarGoogle: "Google Agenda",
 		calendarOutlook: "Outlook",
 		calendarFile: "Fichier .ics (Apple, Thunderbird…)",
-		live: "Le webinaire est en cours.",
+		live: "Le webinaire est en cours. Les personnes inscrites ont reçu le lien de connexion par e-mail.",
 		ended: (date) =>
 			`Le webinaire a eu lieu le ${date}. Son enregistrement sera bientôt publié sur cette page.`,
 		replayHeading: "Revoir le webinaire",
@@ -50,7 +48,7 @@ export const fr: Dictionary = {
 			{
 				name: "Thomas Paillot",
 				organisation: "Inria",
-				role: "Responsable de la version web de Pl@ntNet",
+				role: "Ingénieur logiciel",
 			},
 			{
 				name: "Lydia Bousset-Vaslin",
@@ -68,7 +66,22 @@ export const fr: Dictionary = {
 			{ value: "130+", label: "espèces hôtes" },
 			{ value: "40 000+", label: "observations" },
 		],
-		projectLinkLabel: "En savoir plus sur Pl@ntAgroEco",
+		photos: {
+			fungal: {
+				caption: "Maladie fongique\u00a0: rouille sur céréale",
+				alt: "Feuille de céréale couverte de pustules orange de rouille.",
+			},
+			bacterial: {
+				caption: "Maladie bactérienne\u00a0: chancre des agrumes",
+				alt: "Feuille d'agrume portant des taches brunes liégeuses entourées d'un halo jaune.",
+			},
+			pest: {
+				caption: "Ravageur\u00a0: teigne du poireau",
+				alt: "Feuille de poireau rongée de l'intérieur, avec la chenille dans sa galerie.",
+			},
+		},
+		photoCredit: "Photo\u00a0:",
+		diseasesLinkLabel: "Explorer les maladies et ravageurs dans Pl@ntNet",
 	},
 	contribute: {
 		heading: "Contribuer depuis le terrain",
@@ -88,18 +101,20 @@ export const fr: Dictionary = {
 				text: "Indiquez la plante hôte et partagez l'observation depuis votre compte Pl@ntNet.",
 			},
 		],
-		appStore: "App Store",
-		googlePlay: "Google Play",
+		appStore: "Télécharger dans l'App Store",
+		googlePlay: "Disponible sur Google Play",
 		webApp: "Version web",
 	},
 	faq: {
 		heading: "Questions fréquentes",
+		registration: {
+			question: "Comment m'inscrire\u00a0?",
+			answerSoon:
+				"Le formulaire d'inscription sera accessible en haut de cette page dès son ouverture. Le lien de connexion sera envoyé aux personnes inscrites.",
+			answerOpen:
+				"Avec le bouton «\u00a0S'inscrire\u00a0» en haut de cette page. Le lien de connexion sera envoyé aux personnes inscrites.",
+		},
 		items: [
-			{
-				question: "Comment m'inscrire ?",
-				answer:
-					"Le formulaire d'inscription sera accessible en haut de cette page dès son ouverture. Le lien de connexion sera envoyé aux personnes inscrites.",
-			},
 			{
 				question: "Le webinaire sera-t-il enregistré ?",
 				answer: "Oui. L'enregistrement sera publié sur cette page après le webinaire.",

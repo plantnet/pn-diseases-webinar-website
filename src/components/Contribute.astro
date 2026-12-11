@@ -1,4 +1,6 @@
 ---
+import appStoreBadge from "../assets/stores/app-store-fr.svg?url";
+import googlePlayBadge from "../assets/stores/google-play-fr.svg?url";
 import type { Dictionary } from "../i18n/dictionary";
 
 export interface AppLinks {
@@ -28,8 +30,16 @@ const { t, appLinks } = Astro.props;
 			))}
 		</ol>
 		<ul class="apps">
-			<li><a class="button" href={appLinks.appStore}>{t.appStore}</a></li>
-			<li><a class="button" href={appLinks.googlePlay}>{t.googlePlay}</a></li>
+			<li>
+				<a class="badge" href={appLinks.appStore}>
+					<img src={appStoreBadge} alt={t.appStore} width="127" height="40" />
+				</a>
+			</li>
+			<li>
+				<a class="badge" href={appLinks.googlePlay}>
+					<img src={googlePlayBadge} alt={t.googlePlay} width="135" height="40" />
+				</a>
+			</li>
 			<li><a class="button secondary" href={appLinks.webApp}>{t.webApp}</a></li>
 		</ul>
 	</div>
@@ -71,10 +81,14 @@ const { t, appLinks } = Astro.props;
 	font-weight: 700;
 }
 
+/* Centred on the number badge when it fits on one line, tight leading when it wraps. */
 h3 {
+	display: flex;
+	align-items: center;
+	min-height: 2.5rem;
 	margin-bottom: var(--space-1);
 	font-size: var(--fs1);
-	line-height: 2.5rem;
+	line-height: 1.2;
 }
 
 .step p {
@@ -85,10 +99,25 @@ h3 {
 .apps {
 	display: flex;
 	flex-wrap: wrap;
-	gap: var(--space-2);
+	align-items: center;
+	gap: var(--space-3);
 	margin: 0;
 	padding: 0;
 	list-style: none;
+}
+
+.badge {
+	display: block;
+	border-radius: 0.5rem;
+}
+
+.badge img {
+	width: auto;
+	height: 2.75rem;
+}
+
+.apps .secondary {
+	min-height: 2.75rem;
 }
 
 @media (min-width: 48rem) {
